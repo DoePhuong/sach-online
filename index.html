@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Đọc Concept — Demo Mượn Sách & Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <span class="eyebrow">Concept Demo • Web Tĩnh GitHub Pages</span>
+        <h1>Phòng Đọc &amp; Mượn Sách</h1>
+        <p class="subtitle">
+          3 đầu sách mẫu trích từ 1 bản PDF nguồn duy nhất. Bấm vào từng sách để đọc &amp; viết review,
+          hoặc bấm <strong>Mượn sách</strong> để mở khóa bản PDF.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <div class="loan-counter" aria-live="polite">
+          <span class="counter-label">Đang mượn</span>
+          <strong id="borrowed-count">0 / 3</strong>
+        </div>
+        <button id="reset-demo-btn" class="btn btn-ghost" type="button" title="Xóa dữ liệu đã lưu trong trình duyệt về mặc định">
+          Reset dữ liệu demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="toolbar" aria-label="Bộ lọc sách">
+      <div class="filter-tabs" role="tablist" aria-label="Lọc theo trạng thái mượn">
+        <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+          Tất cả <span class="tab-badge" id="count-all">3</span>
+        </button>
+        <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="available">
+          Có sẵn <span class="tab-badge" id="count-available">3</span>
+        </button>
+        <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="borrowed">
+          Đang mượn <span class="tab-badge" id="count-borrowed">0</span>
+        </button>
+      </div>
+
+      <div class="source-pill">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Nguồn PDF: <code id="pdf-source-label">assets/library-sample.pdf</code></span>
+      </div>
+    </section>
+
+    <section id="books-grid" class="books-grid" aria-label="Danh sách sách"></section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <p id="empty-state-message">Hiện chưa có quyển sách nào ở trạng thái này.</p>
+      <button id="empty-reset-filter-btn" class="btn btn-secondary" type="button">
+        Xem tất cả sách
+      </button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Trạng thái mượn/trả và review mới được lưu tạm trong <code>localStorage</code> của trình duyệt hiện tại.
+      </p>
+      <p class="footer-note">Static Concept • Sẵn sàng deploy trực tiếp trên GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- Modal Chi tiết Sách, Review & Xem PDF -->
+  <div id="book-modal-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="book-modal"
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-book-title"
+    >
+      <button id="modal-close-btn" class="modal-close" type="button" aria-label="Đóng cửa sổ">
+        &times;
+      </button>
+
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/books.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
